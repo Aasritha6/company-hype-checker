@@ -270,7 +270,7 @@ export function buildForensicExplanation(
   const lines = [
     `${query}: ${verdict.verdictLabel} (${verdict.riskLevel}) · Δ-Sigma ${deltaStr} · signal gap ${verdict.signalGap > 0 ? "+" : ""}${verdict.signalGap}.`,
     formatCountsLine("Narrative", n) + "; " + formatCountsLine("Reality", r) + `.`,
-    `Reality/narrative volume ratio ${volRatio}x ${
+    `Reality/narrative volume ratio ${volRatio}x${
       verdict.confidence === null ? "" : ` · confidence ${verdict.confidence}%`
     }.`,
   ];

@@ -38,5 +38,6 @@ test("demos are not limited, because they cost nothing", async () => {
   for (const run of runs) {
     assert.match(run, /final_verdict/);
     assert.doesNotMatch(run, /confidence \d+%/);
+    assert.match(run, /volume ratio [\d.]+x\. /);
   }
 });
