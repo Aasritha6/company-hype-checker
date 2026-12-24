@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { NextRequest } from "next/server";
-import { GET } from "../app/api/axiom/stream/route";
+import { GET } from "../app/api/stream/route";
 
 // No network: every source fails straight away, which is enough to see who gets in.
 globalThis.fetch = async () => {
@@ -11,7 +11,7 @@ delete process.env.ANAKIN_API_KEY;
 delete process.env.GEMINI_API_KEY;
 
 async function scan(ip, params) {
-  const url = `http://localhost/api/axiom/stream?${params}`;
+  const url = `http://localhost/api/stream?${params}`;
   const response = await GET(new NextRequest(url, { headers: { "x-forwarded-for": ip } }));
   return response.text();
 }

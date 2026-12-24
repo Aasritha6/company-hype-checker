@@ -2,11 +2,11 @@
 
 import { useCallback, useState } from "react";
 import { DeltaSigmaGauge } from "@/components/DeltaSigmaGauge";
-import type { AxiomVerdict, WeightedDelta } from "@/lib/discrepancy";
+import type { HypeVerdict, WeightedDelta } from "@/lib/discrepancy";
 import type { NarrativeMode } from "@/lib/gemini";
 
 interface Props {
-  verdict: (AxiomVerdict & {
+  verdict: (HypeVerdict & {
     weightedDelta?: WeightedDelta;
     isCached?: boolean;
     aiExplanation?: string | null;
@@ -67,7 +67,7 @@ export function VerdictMatrix({ verdict, isStreaming, activeQuery }: Props) {
   const copyVerdict = useCallback(async () => {
     if (!verdict) return;
     const text = [
-      `AXIOM VERDICT — ${activeQuery ?? "query"}`,
+      `COMPANY HYPE CHECKER VERDICT — ${activeQuery ?? "query"}`,
       verdict.isCached ? "Illustrative numbers, not a live scan" : "",
       `${verdict.verdictLabel} (${verdict.riskLevel})`,
       `Signal gap: ${verdict.signalGap}`,

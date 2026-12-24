@@ -1,5 +1,5 @@
 {
-  "axiom8": {
+  "sources": {
     "narrative": [
       { "slot": "news", "action_id": "gn_search", "catalog": "google_news" },
       { "slot": "related", "action_id": "gn_related", "catalog": "google_news" },

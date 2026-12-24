@@ -1,5 +1,5 @@
 
-<h1 align="center">Axiom</h1>
+<h1 align="center">Company Hype Checker</h1>
 
 <p align="center">
   <strong>Narrative vs. ground truth — in one forensic view.</strong><br/>
@@ -8,12 +8,12 @@
 
 <p align="center">
   <a href="https://axiom-gold-three.vercel.app/"><img src="https://img.shields.io/badge/demo-live-00ff41?style=for-the-badge&labelColor=000000" alt="Live demo" /></a>
-  <a href="https://github.com/Aasritha6/axiom"><img src="https://img.shields.io/badge/source-GitHub-ffffff?style=for-the-badge&labelColor=000000" alt="GitHub" /></a>
+  <a href="https://github.com/Aasritha6/company-hype-checker"><img src="https://img.shields.io/badge/source-GitHub-ffffff?style=for-the-badge&labelColor=000000" alt="GitHub" /></a>
   <a href="https://anakin.io"><img src="https://img.shields.io/badge/powered_by-Anakin_Wire-ffb000?style=for-the-badge&labelColor=000000" alt="Anakin Wire" /></a>
 </p>
 
 <p align="center">
-  <a href="https://axiom-gold-three.vercel.app/">axiom-gold-three.vercel.app</a>
+  <a href="https://axiom-gold-three.vercel.app/">Open the live demo</a>
 </p>
 
 ---
@@ -40,9 +40,9 @@
 
 ## Overview
 
-Markets and media run on stories. Operations run on facts. **Axiom** quantifies the gap between them.
+Markets and media run on stories. Operations run on facts. **Company Hype Checker** quantifies the gap between them.
 
-Given any company or product name, Axiom dispatches **eight parallel [Anakin Wire](https://anakin.io) scrapers**—four narrative (news, related coverage, Reddit, YouTube) and four reality (Yahoo Finance, Amazon, GitHub, YC hiring)—scores each source with **transparent, reproducible rules**, and streams results to a Bloomberg-style terminal. The output is a forensic verdict, a **Δ-Sigma divergence gauge**, per-wire evidence links, and optional AI prose that is **grounded only on structured wire facts**.
+Given any company or product name, Company Hype Checker dispatches **eight parallel [Anakin Wire](https://anakin.io) scrapers**—four narrative (news, related coverage, Reddit, YouTube) and four reality (Yahoo Finance, Amazon, GitHub, YC hiring)—scores each source with **transparent, reproducible rules**, and streams results to a Bloomberg-style terminal. The output is a forensic verdict, a **Δ-Sigma divergence gauge**, per-wire evidence links, and optional AI prose that is **grounded only on structured wire facts**.
 
 **Design principle:** *Rules decide, LLM narrates.* Verdict class, risk level, signal gap, and Δ-Sigma are computed in `lib/discrepancy.ts` without any LLM. Gemini Flash (`lib/gemini.ts`) may rewrite the explanation for live scans when `GEMINI_API_KEY` is set—it never chooses the verdict or invents counts.
 
@@ -95,7 +95,7 @@ flowchart TB
   end
 
   subgraph NextJS["Next.js 15 · App Router"]
-    Route["GET /api/axiom/stream<br/>route.ts · nodejs · maxDuration 60"]
+    Route["GET /api/stream<br/>route.ts · nodejs · maxDuration 60"]
     Demo["demo-data.ts<br/>curated matrices"]
     Cache["wire-cache.ts<br/>2h in-memory TTL"]
     Ext["extractors.ts<br/>per-source scoring"]
@@ -141,7 +141,7 @@ flowchart TB
 | Layer | Module(s) | Responsibility |
 |-------|-----------|----------------|
 | **Presentation** | `app/page.tsx`, `components/*` | 12-column terminal grid, featured carousel, SSE consumer, live/cached UX |
-| **Transport** | `app/api/axiom/stream/route.ts` | ReadableStream SSE encoder, mode routing (demo / cache / live) |
+| **Transport** | `app/api/stream/route.ts` | ReadableStream SSE encoder, mode routing (demo / cache / live) |
 | **Wire client** | `lib/anakin.ts` | Task dispatch, job polling (20× @ 1.5s), rate-limit handling, Reddit JSON + Yahoo Chart fallbacks |
 | **Extraction** | `lib/extractors.ts` | Readable-text keyword scan, structured finance/GitHub/Amazon/hiring parsers, evidence URL harvest |
 | **Verdict** | `lib/discrepancy.ts` | Signal-count decision tree, weighted Δ-Sigma, `buildForensicExplanation()` fallback prose |
@@ -155,7 +155,7 @@ flowchart TB
 ```
 ┌─────────────────────────────── VERCEL ───────────────────────────────┐
 │  Static/SSR UI          │  Node.js API Route (60s max)              │
-│  axiom-gold-three       │  /api/axiom/stream?query=&demo=&live=1     │
+│  Next.js page           │  /api/stream?query=&demo=&live=1           │
 └────────────┬────────────┴──────────────────┬─────────────────────────┘
              │ EventSource (SSE)               │
              ▼                                 ▼
@@ -183,7 +183,7 @@ flowchart TB
 
 ```
 1. User submits query OR picks featured demo (cached / live)
-2. GET /api/axiom/stream?query=…&demo=cursor&live=1
+2. GET /api/stream?query=…&demo=cursor&live=1
 3. Branch:
    ├─ demo + !live  → stream curated cards from demo-data.ts (~2s staged)
    └─ live or no demo → Promise.allSettled(8 wire tasks)
@@ -320,11 +320,11 @@ Requires **≥2 resolved sources per hemisphere**; otherwise **INSUFFICIENT DATA
 ## Project structure
 
 ```
-axiom/
+company-hype-checker/
 ├── app/
 │   ├── page.tsx                      # Terminal shell, EventSource, auto Cursor demo
 │   ├── globals.css                   # Terminal theme (Courier, CRT scanlines)
-│   └── api/axiom/stream/route.ts     # SSE orchestrator
+│   └── api/stream/route.ts     # SSE orchestrator
 ├── components/
 │   ├── VerdictMatrix.tsx             # Δ-Sigma gauge, verdict, synthesis badge
 │   ├── NarrativePanel.tsx / RealityPanel.tsx
@@ -356,8 +356,8 @@ axiom/
 **Prerequisites:** Node.js 18+ · [Anakin API key](https://anakin.io) · optional [Gemini key](https://aistudio.google.com/apikey)
 
 ```bash
-git clone https://github.com/Aasritha6/axiom.git
-cd axiom
+git clone https://github.com/Aasritha6/company-hype-checker.git
+cd company-hype-checker
 npm install
 cp .env.example .env.local
 ```
@@ -381,21 +381,21 @@ npm run catalog                    # refresh Wire catalog JSON
 
 ## Deployment
 
-1. Import [github.com/Aasritha6/axiom](https://github.com/Aasritha6/axiom) on [Vercel](https://vercel.com).
+1. Import [github.com/Aasritha6/company-hype-checker](https://github.com/Aasritha6/company-hype-checker) on [Vercel](https://vercel.com).
 2. Set environment variables: `ANAKIN_API_KEY`, `GEMINI_API_KEY`.
 3. Deploy — no extra config required.
 
 The SSE route runs on Node.js with `maxDuration = 60`. Live scans typically complete in **30–60 seconds** across eight parallel sources.
 
-**Live:** [axiom-gold-three.vercel.app](https://axiom-gold-three.vercel.app/)
+**Live:** [live demo](https://axiom-gold-three.vercel.app/)
 
 ---
 
 ## Hackathon context
 
-**Anakin Build-a-thon** — Axiom demonstrates production-grade Wire integration with a problem statement judges can feel immediately: *does the story match the substance?*
+**Anakin Build-a-thon** — Company Hype Checker demonstrates production-grade Wire integration with a problem statement judges can feel immediately: *does the story match the substance?*
 
-| Criterion | How Axiom delivers |
+| Criterion | How the project delivers |
 |-----------|-------------------|
 | **Idea (40%)** | Quantifies narrative vs. ground truth with auditable Δ-Sigma and split-brain sourcing — not another opaque sentiment score |
 | **Execution (30%)** | Eight catalog-verified Wire actions, SSE streaming, resilient fallbacks, Gemini with anti-hallucination guards, terminal UX with live/cached distinction |
@@ -411,7 +411,7 @@ The SSE route runs on Node.js with `maxDuration = 60`. Live scans typically comp
 ---
 ## Production Hardening Roadmap
 
-While Axiom is optimized for high-performance delivery in a demo environment, transitioning this terminal into a commercial enterprise tier would involve the following architectural upgrades:
+While Company Hype Checker is optimized for high-performance delivery in a demo environment, transitioning this terminal into a commercial enterprise tier would involve the following architectural upgrades:
 
 1. **Persistent Global Caching (Redis / Vercel KV):** The current implementation utilizes an aggressive 2-hour in-memory cache layer (`lib/wire-cache.ts`). Moving this state to a distributed cache like Upstash Redis would preserve cache hits across serverless cold starts and minimize redundant billing costs on downstream Anakin Wire pipelines.
 2. **Shared Rate Limiting:** The current limit is counted in memory on each server instance. Keeping the counts in a shared store such as Vercel KV would make it hold across instances.

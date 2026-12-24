@@ -26,7 +26,7 @@ export interface HemisphereVerdict {
   sufficient: boolean;
 }
 
-export interface AxiomVerdict {
+export interface HypeVerdict {
   narrative: HemisphereVerdict;
   reality: HemisphereVerdict;
   /** Narrative bullish minus reality bullish */
@@ -171,7 +171,7 @@ export function calculateVerdict(
   results: SourceResult[],
   minSourcesPerHemisphere = 2,
   query = ""
-): AxiomVerdict {
+): HypeVerdict {
   const narrativeResults = results.filter((r) => r.category === "NARRATIVE");
   const realityResults = results.filter((r) => r.category === "REALITY");
 
@@ -192,7 +192,7 @@ export function calculateVerdict(
   const coverageScore = (totalSources / maxSources) * 70;
   const volumeScore = Math.min(totalVolume / 300, 1) * 30;
 
-  const base: AxiomVerdict = {
+  const base: HypeVerdict = {
     narrative,
     reality,
     signalGap,
@@ -248,7 +248,7 @@ function formatCountsLine(
 export function buildForensicExplanation(
   query: string,
   results: SourceResult[],
-  verdict: AxiomVerdict,
+  verdict: HypeVerdict,
   weightedDelta: WeightedDelta
 ): string {
   const n = verdict.narrative;
@@ -292,9 +292,9 @@ export function buildForensicExplanation(
 export function enrichVerdictExplanation(
   query: string,
   results: SourceResult[],
-  verdict: AxiomVerdict,
+  verdict: HypeVerdict,
   weightedDelta: WeightedDelta
-): AxiomVerdict {
+): HypeVerdict {
   return {
     ...verdict,
     explanation: buildForensicExplanation(

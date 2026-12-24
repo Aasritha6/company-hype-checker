@@ -56,7 +56,7 @@ export async function GET(req: NextRequest) {
       }
 
       try {
-        send("status", { message: "⚡ AXIOM: Initializing Split-Brain Routing Matrix…" });
+        send("status", { message: "⚡ Initializing Split-Brain Routing Matrix…" });
 
         if (demo) {
           send("status", { message: `📦 Loading illustrative demo: ${demoId}` });

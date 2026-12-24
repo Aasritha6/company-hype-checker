@@ -1,5 +1,5 @@
 import type { SourceResult } from "@/lib/discrepancy";
-import type { AxiomVerdict } from "@/lib/discrepancy";
+import type { HypeVerdict } from "@/lib/discrepancy";
 import { calculateVerdict, calculateWeightedDelta } from "@/lib/discrepancy";
 
 export interface DemoQuery {
@@ -44,7 +44,7 @@ export const FEATURED_QUERIES: DemoQuery[] = [
 
 export interface DemoStreamPayload {
   sources: SourceResult[];
-  verdict: AxiomVerdict;
+  verdict: HypeVerdict;
   weightedDelta: ReturnType<typeof calculateWeightedDelta>;
   isCached: true;
 }

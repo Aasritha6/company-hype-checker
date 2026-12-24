@@ -1,4 +1,4 @@
-import type { AxiomVerdict, SourceResult, WeightedDelta } from "@/lib/discrepancy";
+import type { HypeVerdict, SourceResult, WeightedDelta } from "@/lib/discrepancy";
 import { buildForensicExplanation } from "@/lib/discrepancy";
 
 export type NarrativeMode = "ai-grounded" | "rule-based";
@@ -62,7 +62,7 @@ export interface WireContext {
 export function buildGeminiFacts(
   query: string,
   results: SourceResult[],
-  verdict: AxiomVerdict,
+  verdict: HypeVerdict,
   weightedDelta: WeightedDelta,
   wireContext: Record<string, WireContext> = {}
 ): GeminiFacts {
@@ -108,7 +108,7 @@ export function buildGeminiFacts(
   };
 }
 
-const SYSTEM_PROMPT = `You are AXIOM narrative synthesizer. Rules are STRICT:
+const SYSTEM_PROMPT = `You write the narrative for Company Hype Checker. Rules are STRICT:
 - Use ONLY numbers, labels, and text in the provided facts JSON.
 - Do NOT invent sources, URLs, counts, valuations, or verdict categories.
 - The verdict label and risk level in facts are FINAL — do not change them.
@@ -192,7 +192,7 @@ function formatGroundedProse(
 export function ruleBasedNarrative(
   query: string,
   results: SourceResult[],
-  verdict: AxiomVerdict,
+  verdict: HypeVerdict,
   weightedDelta: WeightedDelta
 ): NarrativeSynthesis {
   return {
@@ -208,7 +208,7 @@ export function ruleBasedNarrative(
 export async function synthesizeNarrative(
   facts: GeminiFacts,
   results: SourceResult[],
-  verdict: AxiomVerdict,
+  verdict: HypeVerdict,
   weightedDelta: WeightedDelta
 ): Promise<NarrativeSynthesis> {
   const fallback = () =>
@@ -274,7 +274,7 @@ export async function synthesizeNarrative(
 export async function synthesizeWithGemini(
   query: string,
   results: SourceResult[],
-  verdict: AxiomVerdict
+  verdict: HypeVerdict
 ): Promise<string | null> {
   const { calculateWeightedDelta } = await import("@/lib/discrepancy");
   const weightedDelta = calculateWeightedDelta(results);

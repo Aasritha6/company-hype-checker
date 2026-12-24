@@ -6,7 +6,7 @@ import { NarrativePanel } from "@/components/NarrativePanel";
 import { RealityPanel } from "@/components/RealityPanel";
 import { VerdictMatrix } from "@/components/VerdictMatrix";
 import { StatusBar } from "@/components/StatusBar";
-import type { AxiomVerdict, WeightedDelta } from "@/lib/discrepancy";
+import type { HypeVerdict, WeightedDelta } from "@/lib/discrepancy";
 import { FEATURED_QUERIES } from "@/lib/demo-data";
 import { WIRE_SOURCES } from "@/lib/config/sources";
 import type { NarrativeMode } from "@/lib/gemini";
@@ -39,7 +39,7 @@ export default function Home() {
   const [narrativeCards, setNarrativeCards] = useState<WireCard[]>([]);
   const [realityCards, setRealityCards] = useState<WireCard[]>([]);
   const [verdict, setVerdict] = useState<
-    (AxiomVerdict & {
+    (HypeVerdict & {
       weightedDelta?: WeightedDelta;
       isCached?: boolean;
       aiExplanation?: string | null;
@@ -98,7 +98,7 @@ export default function Home() {
       if (opts?.demo) params.set("demo", opts.demo);
       if (opts?.forceLive) params.set("live", "1");
 
-      const es = new EventSource(`/api/axiom/stream?${params}`);
+      const es = new EventSource(`/api/stream?${params}`);
       eventSourceRef.current = es;
 
       const pushCard = (card: WireCard) => {
@@ -138,7 +138,7 @@ export default function Home() {
       });
 
       es.addEventListener("final_verdict", (e) => {
-        const data = JSON.parse(e.data) as AxiomVerdict & {
+        const data = JSON.parse(e.data) as HypeVerdict & {
           weightedDelta: WeightedDelta;
           isCached: boolean;
           aiExplanation?: string | null;
@@ -227,7 +227,7 @@ export default function Home() {
         <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
           <div className="shrink-0">
             <h1 className="text-lg font-bold tracking-widest text-[#00ff41]">
-              ◈ AXIOM
+              ◈ COMPANY HYPE CHECKER
             </h1>
             <p className="text-[10px] tracking-wider text-[#666]">
               NARRATIVE vs. GROUND TRUTH · FORENSIC TERMINAL v0.3

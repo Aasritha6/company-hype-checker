@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --axiom-black: #000000;
-  --axiom-green: #00ff41;
-  --axiom-green-dim: #00cc33;
-  --axiom-amber: #ffb000;
-  --axiom-red: #ff3333;
-  --axiom-dim: #1a1a1a;
-  --axiom-border: #333333;
-  --axiom-muted: #888888;
-  --axiom-surface: #0d0d0d;
-  --axiom-surface-2: #111111;
-  --axiom-text: #e0e0e0;
-  --axiom-text-dim: #aaaaaa;
+  --term-black: #000000;
+  --term-green: #00ff41;
+  --term-green-dim: #00cc33;
+  --term-amber: #ffb000;
+  --term-red: #ff3333;
+  --term-dim: #1a1a1a;
+  --term-border: #333333;
+  --term-muted: #888888;
+  --term-surface: #0d0d0d;
+  --term-surface-2: #111111;
+  --term-text: #e0e0e0;
+  --term-text-dim: #aaaaaa;
 }
 
 * { box-sizing: border-box; }
@@ -21,8 +21,8 @@ html, body {
   height: 100%;
   margin: 0;
   padding: 0;
-  background: var(--axiom-black);
-  color: var(--axiom-text);
+  background: var(--term-black);
+  color: var(--term-text);
   font-family: "Courier New", Courier, monospace;
   font-size: 13px;
   -webkit-font-smoothing: antialiased;
@@ -69,7 +69,7 @@ body::before {
 
 .wire-card {
   position: relative;
-  background: var(--axiom-surface);
+  background: var(--term-surface);
   border: 1px solid rgba(0, 255, 65, 0.15);
   padding: 10px 12px;
   transition: border-color 0.2s ease;
@@ -77,7 +77,7 @@ body::before {
 
 .wire-card:hover {
   border-color: rgba(0, 255, 65, 0.35);
-  background: var(--axiom-surface-2);
+  background: var(--term-surface-2);
 }
 
 .wire-card-amber { border-color: rgba(255, 176, 0, 0.15); }
@@ -98,21 +98,21 @@ body::before {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--axiom-text);
+  color: var(--term-text);
 }
 
-.t-summary { font-size: 11px; color: var(--axiom-text-dim); line-height: 1.5; }
-.t-metric-label { font-size: 10px; color: var(--axiom-muted); }
-.t-metric-value { font-size: 10px; color: var(--axiom-text); font-weight: 600; }
+.t-summary { font-size: 11px; color: var(--term-text-dim); line-height: 1.5; }
+.t-metric-label { font-size: 10px; color: var(--term-muted); }
+.t-metric-value { font-size: 10px; color: var(--term-text); font-weight: 600; }
 
 .t-evidence {
   font-size: 10px;
-  color: var(--axiom-green-dim);
+  color: var(--term-green-dim);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-.t-evidence:hover { color: var(--axiom-amber); }
+.t-evidence:hover { color: var(--term-amber); }
 
 .metric-row {
   display: flex;
@@ -126,7 +126,7 @@ body::before {
 
 .signal-bullish { color: #00ff41; font-weight: 700; }
 .signal-bearish { color: #ff3333; font-weight: 700; }
-.signal-neutral { color: var(--axiom-muted); font-weight: 700; }
+.signal-neutral { color: var(--term-muted); font-weight: 700; }
 
 .badge {
   display: inline-flex;
@@ -147,13 +147,13 @@ body::before {
 .badge-cached {
   border: 1px solid rgba(102, 102, 102, 0.4);
   background: rgba(255, 255, 255, 0.03);
-  color: var(--axiom-muted);
+  color: var(--term-muted);
 }
 
 .badge-fallback {
   border: 1px solid rgba(255, 176, 0, 0.4);
   background: rgba(255, 176, 0, 0.07);
-  color: var(--axiom-amber);
+  color: var(--term-amber);
 }
 
 .badge-failed {
@@ -171,12 +171,12 @@ body::before {
 .panel-header-amber { background: rgba(255, 176, 0, 0.02); }
 
 input[type="text"] {
-  color: var(--axiom-text);
-  background: var(--axiom-surface);
-  border: 1px solid var(--axiom-border);
+  color: var(--term-text);
+  background: var(--term-surface);
+  border: 1px solid var(--term-border);
 }
 
-input[type="text"]::placeholder { color: var(--axiom-muted); }
+input[type="text"]::placeholder { color: var(--term-muted); }
 
 input[type="text"]:focus {
   box-shadow: 0 0 0 1px rgba(0, 255, 65, 0.3), 0 0 8px rgba(0, 255, 65, 0.1);

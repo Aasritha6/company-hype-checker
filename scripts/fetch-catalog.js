@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Full Anakin Wire catalog reconnaissance.
- * Discovers all catalogs + actions and picks 8 sources for Axiom.
+ * Discovers all catalogs + actions and picks 8 sources.
  *
  * Usage:
  *   node scripts/fetch-catalog.js
@@ -102,7 +102,7 @@ async function main() {
 
   console.log(`\nTotal actions collected: ${allActions.length}\n`);
 
-  // Pick 8 for Axiom: 4 narrative + 4 reality
+  // Pick 8: 4 narrative + 4 reality
   const used = new Set();
   const picks = {
     narrative: {},
@@ -140,7 +140,7 @@ async function main() {
   }
 
   console.log("═".repeat(60));
-  console.log("RECOMMENDED 8 WIRE SOURCES FOR AXIOM");
+  console.log("RECOMMENDED 8 WIRE SOURCES");
   console.log("═".repeat(60));
 
   console.log("\nNARRATIVE (Left Brain):");
