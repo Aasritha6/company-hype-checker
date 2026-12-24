@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AXIOM — Truth Terminal",
+  title: "Company Hype Checker",
   description: "Narrative vs. Ground Truth forensic intelligence",
 };
 

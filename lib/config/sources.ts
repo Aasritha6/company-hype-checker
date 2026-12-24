@@ -13,27 +13,32 @@ export interface WireSource {
   fallback?: "reddit_json" | "yahoo_finance";
 }
 
-/** Map common company names → tickers for yf_quote */
+/** Listed companies by name. Private ones (OpenAI, Humane, WeWork) are left out on purpose. */
 const TICKER_ALIASES: Record<string, string> = {
   tesla: "TSLA",
-  humane: "HUMA",
-  openai: "MSFT",
   apple: "AAPL",
   google: "GOOGL",
   alphabet: "GOOGL",
   microsoft: "MSFT",
   nvidia: "NVDA",
-  wework: "WEWKQ",
   meta: "META",
   amazon: "AMZN",
 };
 
-export function guessTicker(query: string): string {
-  const key = query.trim().toLowerCase().split(/\s+/)[0];
-  if (TICKER_ALIASES[key]) return TICKER_ALIASES[key];
-  const upper = query.trim().toUpperCase().split(/\s+/)[0];
-  if (/^[A-Z]{1,5}(-[A-Z]+)?$/.test(upper)) return upper;
-  return upper.slice(0, 4) || "SPY";
+/** The ticker for a known company or a symbol typed in capitals ("IBM"), otherwise null. */
+export function guessTicker(query: string): string | null {
+  const trimmed = query.trim();
+  const firstWord = trimmed.toLowerCase().split(/\s+/)[0];
+  if (TICKER_ALIASES[firstWord]) return TICKER_ALIASES[firstWord];
+  if (/^[A-Z]{1,5}(-[A-Z]+)?$/.test(trimmed)) return trimmed;
+  return null;
+}
+
+/** Like guessTicker, but throws, so the finance card shows why it has no price. */
+export function requireTicker(query: string): string {
+  const ticker = guessTicker(query);
+  if (!ticker) throw new Error(`No stock ticker known for "${query}"`);
+  return ticker;
 }
 
 /**
@@ -112,7 +117,7 @@ export const WIRE_SOURCES: WireSource[] = [
     actionId: "yf_quote",
     catalog: "yahoo_finance",
     credits: 1,
-    buildParams: (q) => ({ ticker: guessTicker(q) }),
+    buildParams: (q) => ({ ticker: requireTicker(q) }),
     fallback: "yahoo_finance",
   },
   {

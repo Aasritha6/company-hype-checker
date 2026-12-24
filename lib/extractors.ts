@@ -31,6 +31,25 @@ const HYPE_WORDS = [
   "billion-dollar",
 ];
 
+/** Bad news in headlines. Matched by prefix, so no short words ("drop" would match Dropbox). */
+const NEGATIVE_NEWS_WORDS = [
+  "lawsuit",
+  "layoff",
+  "bankrupt",
+  "insolven",
+  "fraud",
+  "scam",
+  "recall",
+  "collapse",
+  "shutdown",
+  "crash",
+  "decline",
+  "plunge",
+  "backlash",
+  "complaint",
+  "investigat",
+];
+
 const STRESS_WORDS = [
   "flatline",
   "freeze",
@@ -205,15 +224,18 @@ export function signalFromSentiment(score: number): Signal {
   return "NEUTRAL";
 }
 
-/** Narrative: hype keywords + volume amplification when coverage is loud */
+/** Narrative: hype words push the score up, bad-news words push it down.
+ *  Loud coverage makes the score stronger in the direction it already has. */
 function narrativeSentiment(text: string, volume = 0): number {
-  const matches = countKeywordMatches(text, HYPE_WORDS);
-  if (matches === 0) return 0.0;
+  const balance =
+    countKeywordMatches(text, HYPE_WORDS) -
+    countKeywordMatches(text, NEGATIVE_NEWS_WORDS);
+  if (balance === 0) return 0;
 
-  const keywordScore = Math.min(0.18 * matches, 0.85);
+  const keywordScore = Math.min(0.18 * Math.abs(balance), 0.85);
   const volumeBoost =
     volume >= 100 ? 0.18 : volume >= 50 ? 0.12 : volume >= 20 ? 0.06 : 0;
-  return clampSentiment(keywordScore + volumeBoost);
+  return clampSentiment(Math.sign(balance) * (keywordScore + volumeBoost));
 }
 
 /** Reality text: growth cues vs stress cues */
@@ -407,6 +429,7 @@ export function extractNewsMetrics(data: unknown): ExtractionResult {
       rows: [
         { label: "Articles found", value: articleCount },
         { label: "Hype keywords", value: countKeywordMatches(text, HYPE_WORDS) },
+        { label: "Negative keywords", value: countKeywordMatches(text, NEGATIVE_NEWS_WORDS) },
       ],
     },
     summary: `${articleCount} news items scanned`,
@@ -430,6 +453,7 @@ export function extractSocialMetrics(data: unknown): ExtractionResult {
       rows: [
         { label: "Posts / threads", value: postCount },
         { label: "Hype keywords", value: countKeywordMatches(text, HYPE_WORDS) },
+        { label: "Negative keywords", value: countKeywordMatches(text, NEGATIVE_NEWS_WORDS) },
       ],
     },
     summary: `${postCount} social signals indexed`,
@@ -448,6 +472,7 @@ export function extractYoutubeMetrics(data: unknown): ExtractionResult {
       rows: [
         { label: "Videos indexed", value: videoCount },
         { label: "Promo density", value: countKeywordMatches(text, HYPE_WORDS) },
+        { label: "Negative keywords", value: countKeywordMatches(text, NEGATIVE_NEWS_WORDS) },
       ],
     },
     summary: `${videoCount} video narratives parsed`,

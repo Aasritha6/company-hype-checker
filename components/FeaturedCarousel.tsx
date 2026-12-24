@@ -18,7 +18,7 @@ export function FeaturedCarousel({
   return (
     <div className="mt-3 border-t border-[#222] pt-3">
       <p className="mb-2 text-[10px] tracking-widest text-[#ffb000]">
-        ▶ FEATURED QUERIES — CURATED DEMO MATRICES
+        ▶ FEATURED QUERIES — DEMOS USE ILLUSTRATIVE NUMBERS
       </p>
       <div className="flex flex-wrap gap-2">
         {queries.map((q) => (
@@ -36,9 +36,9 @@ export function FeaturedCarousel({
                 disabled={disabled}
                 onClick={() => onSelectCached(q.id, q.label)}
                 className="border border-[#2a2a2a] bg-[#111] px-2 py-0.5 text-[8px] tracking-wider text-[#666] hover:border-[#555] hover:text-[#999] disabled:opacity-40"
-                title="Instant curated matrix — no Wire API calls"
+                title="Illustrative numbers, no Wire API calls"
               >
-                📦 CACHED
+                DEMO
               </button>
               <button
                 type="button"

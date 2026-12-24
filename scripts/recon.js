@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Smoke-test all 8 Axiom Wire actions */
+/** Smoke-test all 8 Wire actions */
 
 const WIRE_TASK = "https://anakin.io/v1/wire/task";
 const WIRE_JOBS = "https://anakin.io/v1/wire/jobs";

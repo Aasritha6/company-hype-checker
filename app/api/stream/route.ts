@@ -15,6 +15,7 @@ import {
 } from "@/lib/gemini";
 import { WIRE_SOURCES, MIN_SOURCES_PER_HEMISPHERE } from "@/lib/config/sources";
 import { findDemoIdByQuery, getDemoPayload } from "@/lib/demo-data";
+import { allowLiveScan } from "@/lib/rate-limit";
 import { getWireCache, setWireCache } from "@/lib/wire-cache";
 
 export const dynamic = "force-dynamic";
@@ -31,6 +32,8 @@ export async function GET(req: NextRequest) {
   const forceLive = searchParams.get("live") === "1";
   const demoIdParam = searchParams.get("demo");
   const demoId = demoIdParam ?? findDemoIdByQuery(query);
+  const demo = demoId && !forceLive ? getDemoPayload(demoId) : null;
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
 
   const encoder = new TextEncoder();
 
@@ -46,48 +49,51 @@ export async function GET(req: NextRequest) {
         return;
       }
 
+      if (!demo && !allowLiveScan(ip)) {
+        send("error", { message: "Too many live scans. Try again in a minute." });
+        controller.close();
+        return;
+      }
+
       try {
-        send("status", { message: "⚡ AXIOM: Initializing Split-Brain Routing Matrix…" });
+        send("status", { message: "⚡ Initializing Split-Brain Routing Matrix…" });
 
-        if (demoId && !forceLive) {
-          const demo = getDemoPayload(demoId);
-          if (demo) {
-            send("status", { message: `📦 Loading curated matrix: ${demoId}` });
-            await new Promise((r) => setTimeout(r, 400));
+        if (demo) {
+          send("status", { message: `📦 Loading illustrative demo: ${demoId}` });
+          await new Promise((r) => setTimeout(r, 400));
 
-            for (const source of demo.sources) {
-              await new Promise((r) => setTimeout(r, 180));
-              send("wire_resolved", {
-                wireId: source.sourceId,
-                category: source.category,
-                signal: source.signal,
-                sentiment: source.sentiment,
-                metrics: source.metrics,
-                volume: source.volume,
-                summary: source.summary,
-                isLive: false,
-                evidenceLinks: [buildFallbackEvidenceUrl(source.sourceId, query)],
-              });
-            }
-
-            const enriched = enrichVerdictExplanation(
-              query,
-              demo.sources,
-              demo.verdict,
-              demo.weightedDelta
-            );
-
-            send("final_verdict", {
-              ...enriched,
-              weightedDelta: demo.weightedDelta,
-              isCached: true,
-              narrativeMode: "rule-based",
-              aiExplanation: null,
+          for (const source of demo.sources) {
+            await new Promise((r) => setTimeout(r, 180));
+            send("wire_resolved", {
+              wireId: source.sourceId,
+              category: source.category,
+              signal: source.signal,
+              sentiment: source.sentiment,
+              metrics: source.metrics,
+              volume: source.volume,
+              summary: source.summary,
+              isLive: false,
+              evidenceLinks: [buildFallbackEvidenceUrl(source.sourceId, query)],
             });
-            send("status", { message: "✓ Scan complete (curated demo)" });
-            controller.close();
-            return;
           }
+
+          const enriched = enrichVerdictExplanation(
+            query,
+            demo.sources,
+            demo.verdict,
+            demo.weightedDelta
+          );
+
+          send("final_verdict", {
+            ...enriched,
+            weightedDelta: demo.weightedDelta,
+            isCached: true,
+            narrativeMode: "rule-based",
+            aiExplanation: null,
+          });
+          send("status", { message: "✓ Demo complete (illustrative numbers)" });
+          controller.close();
+          return;
         }
 
         const results: SourceResult[] = [];

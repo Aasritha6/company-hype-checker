@@ -1,4 +1,4 @@
-import { guessTicker } from "@/lib/config/sources";
+import { requireTicker } from "@/lib/config/sources";
 interface WireTaskResponse {
   job_id?: string;
   id?: string;
@@ -133,7 +133,7 @@ export async function fetchRedditFallback(query: string): Promise<unknown> {
 
 /** Yahoo Finance chart API — no API key required */
 export async function fetchYahooFinanceFallback(query: string): Promise<unknown> {
-  const symbol = guessTicker(query);
+  const symbol = requireTicker(query);
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=1mo&includePrePost=false`;
   const res = await fetch(url, {
     headers: {

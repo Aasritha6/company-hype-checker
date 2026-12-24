@@ -1,4 +1,4 @@
-# Axiom — Setup
+# Company Hype Checker setup
 
 ## 1. Install dependencies (if needed)
 
