@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test": "tsx --test tests/*.test.mjs",
     "recon": "node scripts/recon.js",
     "catalog": "node scripts/fetch-catalog.js --save"
   },
@@ -21,6 +22,7 @@
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.1.5",
     "tailwindcss": "^4.1.8",
+    "tsx": "^4.23.16",
     "typescript": "^5.8.3"
   }
 }

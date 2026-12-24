@@ -70,6 +70,7 @@ function src(
   };
 }
 
+/** Hand-written numbers that show how the scoring works. They were not measured. */
 const DEMO_MATRICES: Record<string, SourceResult[]> = {
   cursor: [
     src("news", "NARRATIVE", "NEUTRAL", 0.05, 18, [
@@ -243,7 +244,7 @@ export function getDemoPayload(queryId: string): DemoStreamPayload | null {
   const sources = DEMO_MATRICES[queryId];
   if (!sources) return null;
 
-  const verdict = calculateVerdict(sources);
+  const verdict = { ...calculateVerdict(sources), confidence: null };
   const weightedDelta = calculateWeightedDelta(sources);
 
   return { sources, verdict, weightedDelta, isCached: true };

@@ -32,7 +32,7 @@ function SourceBadge({ card }: { card: WireCard }) {
     return <span className="badge badge-fallback">FALLBACK</span>;
   if (card.isLive)
     return <span className="badge badge-live pulse-live">LIVE</span>;
-  return <span className="badge badge-cached">CACHED</span>;
+  return <span className="badge badge-cached">ILLUSTRATIVE</span>;
 }
 
 export function SourceCard({

@@ -68,6 +68,7 @@ export function VerdictMatrix({ verdict, isStreaming, activeQuery }: Props) {
     if (!verdict) return;
     const text = [
       `AXIOM VERDICT — ${activeQuery ?? "query"}`,
+      verdict.isCached ? "Illustrative numbers, not a live scan" : "",
       `${verdict.verdictLabel} (${verdict.riskLevel})`,
       `Signal gap: ${verdict.signalGap}`,
       verdict.weightedDelta
@@ -115,7 +116,7 @@ export function VerdictMatrix({ verdict, isStreaming, activeQuery }: Props) {
           <div className="w-full">
             <div className="mb-2 flex items-center justify-between">
               {verdict.isCached ? (
-                <span className="text-[8px] text-[#ffb000]">📦 CURATED DEMO</span>
+                <span className="text-[8px] text-[#ffb000]">ILLUSTRATIVE NUMBERS</span>
               ) : (
                 <span className="text-[8px] text-[#00ff41]">⚡ LIVE SCAN</span>
               )}
@@ -135,7 +136,8 @@ export function VerdictMatrix({ verdict, isStreaming, activeQuery }: Props) {
               {verdict.verdictLabel}
             </p>
             <p className="mb-3 text-[9px] text-[#666]">
-              RISK: {verdict.riskLevel} · CONF: {verdict.confidence}%
+              RISK: {verdict.riskLevel}
+              {verdict.confidence !== null && ` · CONF: ${verdict.confidence}%`}
             </p>
 
             {verdict.weightedDelta && (

@@ -33,7 +33,8 @@ export interface AxiomVerdict {
   signalGap: number;
   verdictLabel: string;
   riskLevel: string;
-  confidence: number;
+  /** null for the demos: their numbers are illustrative, so a confidence would mean nothing */
+  confidence: number | null;
   narrativeMomentum: number;
   realityMomentum: number;
   explanation: string;
@@ -77,7 +78,10 @@ function decisionTreeVerdict(
     };
   }
 
-  const nHigh = narrative.volumeLevel === "high" || narrative.counts.bullish >= 2;
+  // Coverage is hype only if it is mostly positive. Many neutral or negative articles are not.
+  const nHype =
+    narrative.counts.bullish > narrative.counts.bearish &&
+    (narrative.volumeLevel === "high" || narrative.counts.bullish >= 2);
   const nLow = narrative.volumeLevel === "low" && narrative.counts.bullish <= 1;
   const rStrong =
     reality.volumeLevel !== "low" &&
@@ -88,7 +92,7 @@ function decisionTreeVerdict(
 
   let result: { label: string; risk: string; explanation: string };
 
-  if (nHigh && rWeak) {
+  if (nHype && rWeak) {
     result = {
       label: "HYPE DOMINATES REALITY",
       risk: "EXTREME",
@@ -115,7 +119,7 @@ function decisionTreeVerdict(
   }
 
   // Δ-Sigma refinement — align gauge with verdict label
-  if (delta >= 0.75 && rWeak && result.label !== "HYPE DOMINATES REALITY") {
+  if (delta >= 0.75 && nHype && rWeak && result.label !== "HYPE DOMINATES REALITY") {
     return {
       label: "HYPE DOMINATES REALITY",
       risk: "EXTREME",
@@ -266,7 +270,9 @@ export function buildForensicExplanation(
   const lines = [
     `${query}: ${verdict.verdictLabel} (${verdict.riskLevel}) · Δ-Sigma ${deltaStr} · signal gap ${verdict.signalGap > 0 ? "+" : ""}${verdict.signalGap}.`,
     formatCountsLine("Narrative", n) + "; " + formatCountsLine("Reality", r) + `.`,
-    `Reality/narrative volume ratio ${volRatio}x · confidence ${verdict.confidence}%.`,
+    `Reality/narrative volume ratio ${volRatio}x ${
+      verdict.confidence === null ? "" : ` · confidence ${verdict.confidence}%`
+    }.`,
   ];
 
   if (topReality) {
